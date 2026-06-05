@@ -1,0 +1,21 @@
+<!-- notes/templates/notes/note_detail.html -->
+{% extends 'base.html' %}
+{% block title %}
+  Sticky Notes - {{ note.title }}
+{% endblock %}
+{% block content %}
+  <h2>{{ note.title }}</h2>
+  <p>{{ note.content }}</p>
+
+  <a href="{% url 'note_update' pk=note.pk %}">
+    <button type="button" class="btns">Update Note</button>
+  </a>
+
+  <a href="{% url 'note_delete' pk=note.pk %}">
+    <button type="button" class="btns"> Delete Note</button>
+  </a>
+
+  <a href="{% url 'note_list' %}">
+    <button type="button" class="btns"> Back to Note List</button>
+  </a>
+{% endblock %}

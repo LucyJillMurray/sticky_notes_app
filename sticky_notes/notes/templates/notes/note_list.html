@@ -1,0 +1,24 @@
+<!-- notes/templates/notes/note_list.html -->
+{% extends 'base.html' %}
+{% block title %}
+Sticky Notes - {{ page_title }}
+{% endblock %}
+{% block content %}
+<h2>
+  {{ page_title }}
+</h2>
+<a class="add-link" href="{% url 'note_create' %}">+ Add note</a>
+<ul class="note-section">
+  {% for note in notes %}
+  <li class="sticky-note">
+    <h1>{{ note.title }}</h1>
+    <p>
+      {{ note.content }}
+    </p>
+    <a class="update-note" href="{% url 'note_detail' pk=note.pk %}">Details</a>
+  </li>
+  {% empty %}
+  <p>No notes yet. Add your first one!</p>
+  {% endfor %}
+</ul>
+{% endblock %}

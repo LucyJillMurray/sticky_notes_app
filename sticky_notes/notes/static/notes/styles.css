@@ -1,0 +1,121 @@
+/* notes/static/notes/styles.css */
+
+:root {
+  --ink: #3a3226;
+  --board: #2b2b2b;
+}
+
+body {
+  font-family: "Georgia", "Times New Roman", serif;
+  margin: 0;
+  background-color: #f4f1ea;
+  color: var(--ink);
+}
+
+header {
+  background-color: var(--board);
+  color: #fdf6d8;
+  padding: 1.5rem 10px;
+  text-align: center;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+main {
+  margin: 2rem auto;
+  max-width: 1100px;
+  padding: 0 1rem;
+}
+
+a {
+  color: #7a5c1e;
+}
+
+/* "Add note" button */
+.add-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  padding: 0.6rem 1.2rem;
+  background-color: var(--board);
+  color: #fdf6d8;
+  text-decoration: none;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+.add-link:hover {
+  background-color: #444;
+}
+
+/* Three notes per row */
+.note-section {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.sticky-note {
+  background-color: #fef9a7;
+  background-image: linear-gradient(180deg, #fff7a0, #fdef7e);
+  padding: 1.25rem 1.4rem 1.6rem;
+  border-radius: 2px;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.18);
+  transform: rotate(-1.5deg);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  min-height: 140px;
+}
+
+/* Vary the tilt so they look hand-placed */
+.sticky-note:nth-child(2n) {
+  transform: rotate(1.5deg);
+  background-image: linear-gradient(180deg, #d7f0c2, #c4e8aa);
+}
+.sticky-note:nth-child(3n) {
+  transform: rotate(0.8deg);
+  background-image: linear-gradient(180deg, #ffd9e0, #ffc2cf);
+}
+
+.sticky-note:hover {
+  transform: scale(1.03) rotate(0deg);
+  box-shadow: 4px 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.sticky-note a {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2b2b2b;
+  text-decoration: none;
+}
+
+.sticky-note p {
+  font-size: 0.95rem;
+  color: #4a4233;
+  margin-top: 0.5rem;
+}
+
+.sticky-note a.update-note {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  margin-top: 0.5rem;
+  color: #fdf6d8;
+  background-color: #444;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: lighter;
+}
+
+.btns {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #444;
+  color: #fdf6d8;
+  text-decoration: none;
+  border-radius: 6px;
+}
